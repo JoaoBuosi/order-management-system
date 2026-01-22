@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: oms-postgres
+    environment:
+      POSTGRES_DB: oms_db
+      POSTGRES_USER: oms_user
+      POSTGRES_PASSWORD: oms_pass
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: oms-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/oms_db
+      SPRING_DATASOURCE_USERNAME: oms_user
+      SPRING_DATASOURCE_PASSWORD: oms_pass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
